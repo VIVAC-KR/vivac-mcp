@@ -49,4 +49,4 @@ Claude.ai (유저) → Connector(remote MCP server, 이 repo) → vivacapi-core 
 1. 배포 위치: `vivacapi-core`와 같은 Lightsail 인스턴스에 컨테이너 추가 vs 별도 인프라 — 트래픽 예측 안 된 상태라 보수적으로 같은 인스턴스로 시작 권장
 2. "차없음" 데이터 확보를 V1에 억지로 우겨넣을지, V2로 미룰지 — 데이터 없이 필터 흉내내면 잘못된 정보 줄 위험 큼. **V2로 미루는 쪽 권장**
 3. 트래픽 스파이크 대비 — 지금 인프라가 t2/t3 micro급이라 Connector 바이럴 시 별도 검토 필요
-4. 스택 미정 — MCP SDK는 TypeScript/Python 둘 다 공식 지원. `vivacapi-core`가 Python(uv) 계열이라 Python MCP SDK로 맞추면 도구체인 통일 이점 있음(결정 필요)
+4. ~~스택 미정~~ → **결정: Python 3.12 + `uv` + 공식 `mcp` SDK(`FastMCP`, transport=`streamable-http`) + `httpx`.** `vivacapi-core`와 툴체인 통일, 별도 웹프레임워크 불필요(SDK가 Starlette/uvicorn 내장). 착수 순서는 `docs/cli-plan.md` 8.1 참고 — repo 스캐폴딩 → region 역매핑 → `vivacapi-core` httpx 클라이언트 → MCP tool 구현 → 로컬 검증 → rate limit(리버스프록시 레벨) → 배포

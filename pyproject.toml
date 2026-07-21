@@ -1,0 +1,30 @@
+[project]
+name = "vivac-mcp"
+version = "0.1.0"
+description = "자연어 백패킹 스팟 검색 MCP connector — vivacapi-core 공개 API를 감싸는 원격 MCP 서버"
+authors = [
+    { name = "Jinhyuk Choi", email = "ask4git@gmail.com" }
+]
+requires-python = ">=3.12"
+dependencies = [
+    "mcp[cli]>=1.9.0",
+    "httpx>=0.27.0",
+    "pydantic-settings>=2.7.0",
+]
+
+[project.scripts]
+vivac-mcp = "vivac_mcp:main"
+
+[dependency-groups]
+dev = [
+    "pytest>=8.0.0",
+    "pytest-asyncio>=0.24.0",
+    "ruff>=0.7.0",
+]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+
+[build-system]
+requires = ["uv_build>=0.11.11,<0.12.0"]
+build-backend = "uv_build"
