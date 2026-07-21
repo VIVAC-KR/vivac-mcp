@@ -1,0 +1,24 @@
+services:
+  mcp:
+    # deploy 파이프라인이 IMAGE_TAG를 주입해 특정 버전 이미지를 띄운다 (vivacapi-core와 동일 패턴).
+    image: vivacadmin/vivac-mcp:${IMAGE_TAG:-latest}
+    restart: always
+    environment:
+      # 컨테이너는 nginx가 vivac-network 안에서 서비스명(mcp)으로만 접근한다 —
+      # 호스트 포트 퍼블리시 불필요(api/web/console과 동일 패턴).
+      MCP_HOST: "0.0.0.0"
+      # vivacapi-core(api 서비스)도 같은 vivac-network에 있어 서비스명으로 바로 닿는다.
+      VIVACAPI_BASE_URL: "http://api:8000"
+    networks:
+      - vivac-network
+    logging:
+      driver: awslogs
+      options:
+        awslogs-region: ap-northeast-2
+        awslogs-group: /vivac/mcp
+        awslogs-stream: mcp
+        awslogs-create-group: "true"
+
+networks:
+  vivac-network:
+    external: true
