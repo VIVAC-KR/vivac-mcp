@@ -1,6 +1,8 @@
 import asyncio
 
 from mcp.server.fastmcp import FastMCP
+from starlette.requests import Request
+from starlette.responses import JSONResponse
 
 from vivac_mcp.client import get_spot, list_spots
 from vivac_mcp.core.config import settings
@@ -11,6 +13,13 @@ mcp = FastMCP(
     host=settings.mcp_host,
     port=settings.mcp_port,
 )
+
+
+# 배포 파이프라인의 헬스체크(vivacapi-core deploy.yml과 동일 패턴)가 찌를 엔드포인트 —
+# FastMCP는 /mcp 경로만 기본 제공해 별도로 붙여야 한다.
+@mcp.custom_route("/health", methods=["GET"])
+async def health(_request: Request) -> JSONResponse:
+    return JSONResponse({"status": "ok"})
 
 
 @mcp.tool()
