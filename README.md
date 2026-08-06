@@ -1,5 +1,7 @@
 # vivac-mcp
 
+> `docs/`는 `vivac-cowork` 저장소의 공유 문서 폴더를 가리키는 로컬 심볼릭 링크입니다(git에는 존재하지 않음). 설정 방법은 `vivac-cowork/SYMLINK-SETUP.md` 참고.
+
 캠퍼를 위한 백패킹/캠핑 스팟 데이터를 자연어로 검색하는 원격 MCP 서버. [VIVAC](https://vivac.app) 공개 API(`vivacapi-core`)를 감싼다.
 
 > ✅ 배포됨 — `https://mcp.vivac.app`
